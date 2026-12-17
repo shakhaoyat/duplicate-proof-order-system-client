@@ -73,7 +73,22 @@ npm start
 
 ---
 
-## Deployment Notes
+## Deployment Notes (Two Separate Vercel Projects)
 
-- Set `NEXT_PUBLIC_API_URL` to your deployed HTTPS backend API URL (for example, `https://api.yourdomain.com/api`).
-- Ensure the backend's `CLIENT_URL` matches your deployed frontend origin exactly so `credentials: 'include'` can send and receive `HttpOnly` auth cookies over CORS.
+When deploying the frontend (`client`) and backend (`server`) as separate GitHub repositories and Vercel projects, you have two options:
+
+### Option A — First-Party API Proxy (Recommended for Safari / Strict Browsers)
+Because `*.vercel.app` is on the Public Suffix List, `frontend.vercel.app` and `backend.vercel.app` are cross-site. Safari and strict privacy modes may block third-party cookies. Proxying `/api/*` through Next.js keeps `HttpOnly` auth cookies first-party:
+- On **Vercel (Frontend)**:
+  - `NEXT_PUBLIC_API_URL=/api`
+  - `BACKEND_URL=https://your-backend.vercel.app` (no trailing slash)
+- On **Vercel (Backend)**:
+  - `CLIENT_URL=https://your-frontend.vercel.app`
+  - `COOKIE_SAMESITE=lax`
+
+### Option B — Direct Cross-Origin Calls
+- On **Vercel (Frontend)**:
+  - `NEXT_PUBLIC_API_URL=https://your-backend.vercel.app/api`
+- On **Vercel (Backend)**:
+  - `CLIENT_URL=https://your-frontend.vercel.app` (exact origin, no trailing slash)
+  - `COOKIE_SAMESITE=none`
