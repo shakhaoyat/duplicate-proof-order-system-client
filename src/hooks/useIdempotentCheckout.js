@@ -199,7 +199,7 @@ export function useIdempotentCheckout({
   );
 
   const submitOrder = useCallback(
-    async ({ timeoutMs = 12000 } = {}) => {
+    async ({ timeoutMs = 30000 } = {}) => {
       if (submissionLockRef.current) {
         toast.info('Order submission is already in progress.');
         return null;

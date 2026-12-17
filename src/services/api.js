@@ -17,7 +17,7 @@ export class ApiError extends Error {
 
 async function request(
   path,
-  { method = 'GET', body, headers = {}, timeoutMs = 12000 } = {}
+  { method = 'GET', body, headers = {}, timeoutMs = 30000 } = {}
 ) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -104,7 +104,7 @@ export async function fetchCurrentUser() {
   return data;
 }
 
-export async function placeOrder({ items, checkoutId, timeoutMs = 12000 }) {
+export async function placeOrder({ items, checkoutId, timeoutMs = 30000 }) {
   return request('/orders', {
     method: 'POST',
     headers: {
